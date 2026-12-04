@@ -192,9 +192,44 @@ h1{font-size:clamp(27px,4vw,46px);margin:0 0 8px;line-height:1.05}
 <div class="overlay" id="modalOverlay"><div class="modal" id="modal"></div></div>
 <script>
 /* ============================================================
-   CONSTITUTIONAL DETECTIVE — v2.4
-   + COLLOQUIUM tile replacing WITNESS
+   CONSTITUTIONAL DETECTIVE — v2.5
+   + Random terms for COLLOQUIUM
    ============================================================ */
+
+// БАЗА ТЕРМИНОВ ДЛЯ КОЛЛОКВИУМА
+const colloquiumTerms = [
+  {
+    title: "THE EXPERT WITNESS",
+    text: "A witness who is qualified by knowledge, skill, experience, training, or education may testify in the form of an opinion or otherwise if their specialized knowledge will help the trier of fact to understand the evidence or to determine a fact in issue.",
+    ru: "Свидетель, обладающий знаниями, навыками или опытом, может давать показания в форме мнения, если его специализированные знания помогут суду разобраться в доказательствах.",
+    q: "Enter the legal term for this type of witness:",
+    term: "EXPERT WITNESS",
+    aliases: ["expert witness", "expert", "свидетель-эксперт", "эксперт"],
+    why: "An expert witness is permitted to offer opinion testimony based on their specialized knowledge, unlike a lay witness who is generally limited to facts they perceived firsthand.",
+    ref: "Federal Rule of Evidence 702 (USA); similar provisions exist in other jurisdictions."
+  },
+  {
+    title: "THE HEARSAY RULE",
+    text: "An out-of-court statement offered to prove the truth of the matter asserted. In general, such statements are inadmissible because the declarant is not in court to be cross-examined and the statement is not made under oath.",
+    ru: "Заявление, сделанное вне суда, предлагаемое для доказательства истинности утверждения. Как правило, такие заявления недопустимы, поскольку лицо, сделавшее заявление, не может быть подвергнуто перекрестному допросу.",
+    q: "Enter the legal term for this concept:",
+    term: "HEARSAY",
+    aliases: ["hearsay", "hearsay rule", "слухи", "показания с чужих слов"],
+    why: "The hearsay rule generally prohibits out-of-court statements offered to prove the truth of the matter, though numerous exceptions exist under the Federal Rules of Evidence.",
+    ref: "Federal Rule of Evidence 801-807 (USA)."
+  },
+  {
+    title: "THE BURDEN OF PROOF",
+    text: "The obligation of a party to prove a disputed fact or facts at trial. In criminal cases, the prosecution must prove guilt beyond a reasonable doubt, while in civil cases, the plaintiff usually must prove their case by a preponderance of the evidence.",
+    ru: "Обязанность стороны доказать спорный факт или факты в суде. В уголовных делах обвинение должно доказать вину вне разумных сомнений, а в гражданских делах истец обычно должен доказать свою правоту с перевесом доказательств.",
+    q: "Enter the legal term for this obligation:",
+    term: "BURDEN OF PROOF",
+    aliases: ["burden of proof", "burden", "бремя доказывания", "обязанность доказывания"],
+    why: "The burden of proof determines which party is responsible for proving the elements of a claim or charge, and it sets the standard of proof required to meet that burden.",
+    ref: "Various common law jurisdictions; see, e.g., Federal Rules of Evidence."
+  }
+];
+
 const spaces = [
  ["START","start","🚩"],["CASE FILE","case","📁"],["EVIDENCE","evidence","🔎"],["CONSTITUTION","constitution","📜"],
  ["CROSS-COUNTRY","cross","🌍"],["COURT","court","⚖️"],["CASE FILE","case","📁"],["BONUS","bonus","⭐"],
@@ -216,10 +251,7 @@ const cards = [
  {type:"CONSTITUTION",country:"USA",title:"WHO REVIEWS THE LAW?",text:"A federal court must decide a dispute in which one party argues that a statute conflicts with the U.S. Constitution. The opposing party claims that only the legislature may determine whether its own statute is constitutional.",ru:"Федеральный суд рассматривает спор о конституционности закона. Другая сторона заявляет, что только законодатель может это решать.",q:"Which principle is associated with Marbury v. Madison (1803)?",opts:["Judicial review: courts may refuse to apply laws that conflict with the Constitution in cases before them.","Parliamentary sovereignty: Congress has unlimited constitutional authority.","Federal pre-emption: every state law is automatically invalid."],a:0,why:"Marbury v. Madison is the landmark decision associated with judicial review. U.S. courts determine the law applicable to cases before them and may decline to enforce a statute that conflicts with the Constitution.",ref:"Marbury v. Madison, 5 U.S. (1 Cranch) 137 (1803).",points:3},
  {type:"CONSTITUTION",country:"RUSSIA",title:"THE CONSTITUTIONAL COURT",text:"An applicant argues that a law applied in a particular case violates constitutional rights. The applicant seeks constitutional review rather than merely asking an ordinary court to reinterpret the statute.",ru:"Заявитель утверждает, что применённый закон нарушает конституционные права. Он добивается конституционной проверки.",q:"Which constitutional provision defines the principal powers of the Constitutional Court of the Russian Federation?",opts:["Article 125.","Article 31.","Article 80."],a:0,why:"Article 125 establishes the Constitutional Court's constitutional status and key powers, including constitutional review within the procedures and limits set by the Constitution and federal constitutional law.",ref:"Constitution of the Russian Federation, Article 125.",points:3},
  {type:"CROSS-COUNTRY",country:"COMPARATIVE LAW",title:"ONE RIGHT, THREE MODELS",text:"A peaceful protest is restricted on public-order grounds. Your team must decide whether the restriction is constitutional in each of the three systems — and note that the answer may DIFFER.",ru:"Мирное собрание ограничено по мотивам общественного порядка. Команда должна решить, конституционно ли ограничение в каждой из трёх систем — и ответы могут различаться.",crossCountry:true,q:"Choose the verdict for each country:",answers:{RU:"partial",US:"legal",DE:"legal"},why:"Russia (Art. 31): peaceful assembly is protected, but the notification/permitting framework is stricter — courts often find restrictions lawful if the procedure was violated. USA (1st Amend.): peaceful protest is strongly protected; prior restraints are viewed with suspicion. Germany (Art. 8 GG): assembly is protected; notification (not permission) is generally required, and bans require a legal basis and proportionality.",ref:"Russian Constitution Art. 31; U.S. First Amendment; German Basic Law Art. 8.",points:4},
- {type:"EVIDENCE",country:"EVIDENCE ROOM",title:"THE MISSING WARRANT",text:"The investigation file contains a police report describing a search of a private home. The file contains no warrant and no explanation of an emergency exception. The defence asks the team to identify the evidentiary gap.",ru:"В деле есть протокол обыска частного дома. Ордера нет, объяснения срочности тоже нет. Защита просит найти пробел в доказательствах.",q:"What is the most important question to investigate next?",opts:["Whether the search was authorised by a valid warrant or fell within a recognised exception.","Whether the officers liked the suspect.","Whether the search took place during office hours."],a:0,why:"The legality of a search depends on the applicable constitutional and statutory framework, including warrant requirements and recognised exceptions. The absence of a warrant is important, but the legal analysis must check whether an exception applies.",ref:"U.S. Constitution, Fourth Amendment; compare domestic search safeguards in the other jurisdictions.",points:2},
- 
- // КАРТОЧКА ДЛЯ COLLOQUIUM (Ввод текста)
- {type:"COLLOQUIUM",country:"LEGAL TERM",title:"THE EXPERT WITNESS",text:"A witness who is qualified by knowledge, skill, experience, training, or education may testify in the form of an opinion or otherwise if their specialized knowledge will help the trier of fact to understand the evidence or to determine a fact in issue.",ru:"Свидетель, обладающий знаниями, навыками или опытом, может давать показания в форме мнения, если его специализированные знания помогут суду разобраться в доказательствах.",q:"Enter the legal term for this type of witness:",term:"EXPERT WITNESS",aliases:["expert witness","expert","свидетель-эксперт","эксперт"],why:"An expert witness is permitted to offer opinion testimony based on their specialized knowledge, unlike a lay witness who is generally limited to facts they perceived firsthand.",ref:"Federal Rule of Evidence 702 (USA); similar provisions exist in other jurisdictions.",points:2}
+ {type:"EVIDENCE",country:"EVIDENCE ROOM",title:"THE MISSING WARRANT",text:"The investigation file contains a police report describing a search of a private home. The file contains no warrant and no explanation of an emergency exception. The defence asks the team to identify the evidentiary gap.",ru:"В деле есть протокол обыска частного дома. Ордера нет, объяснения срочности тоже нет. Защита просит найти пробел в доказательствах.",q:"What is the most important question to investigate next?",opts:["Whether the search was authorised by a valid warrant or fell within a recognised exception.","Whether the officers liked the suspect.","Whether the search took place during office hours."],a:0,why:"The legality of a search depends on the applicable constitutional and statutory framework, including warrant requirements and recognised exceptions. The absence of a warrant is important, but the legal analysis must check whether an exception applies.",ref:"U.S. Constitution, Fourth Amendment; compare domestic search safeguards in the other jurisdictions.",points:2}
 ];
 
 const SAVE_KEY = "const_detective_save_v4";
@@ -548,11 +580,23 @@ function pickCard(type){
     case "cross":        pool = cards.filter(c => c.type === "CROSS-COUNTRY"); break;
     case "court":        pool = cards.filter(c => c.type === "CROSS-COUNTRY"); break;
     case "evidence":     pool = cards.filter(c => c.type === "EVIDENCE"); break;
-    case "colloquium":   pool = cards.filter(c => c.type === "COLLOQUIUM"); break;
+    case "colloquium":   pool = colloquiumTerms; break; // Используем базу терминов
     default:             pool = cards;
   }
-  if(!pool.length) pool = cards;
-  return JSON.parse(JSON.stringify(pool[Math.floor(Math.random() * pool.length)]));
+  
+  if(!pool || !pool.length) pool = cards;
+  
+  // Выбираем случайный элемент из пула
+  const selected = JSON.parse(JSON.stringify(pool[Math.floor(Math.random() * pool.length)]));
+  
+  // Добавляем тип, если его нет (для коллоквиума)
+  if (type === "colloquium") {
+    selected.type = "COLLOQUIUM";
+    selected.country = "LEGAL TERM";
+    selected.points = 2; // Очки за коллоквиум
+  }
+  
+  return selected;
 }
 
 /* ---------- show card ---------- */
