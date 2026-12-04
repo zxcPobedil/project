@@ -192,14 +192,8 @@ h1{font-size:clamp(27px,4vw,46px);margin:0 0 8px;line-height:1.05}
 <div class="overlay" id="modalOverlay"><div class="modal" id="modal"></div></div>
 <script>
 /* ============================================================
-   CONSTITUTIONAL DETECTIVE — v2.2
-   + dice animation
-   + step-by-step pawn movement
-   + timer
-   + hint
-   + leader bar
-   + preview tile (no exploit)
-   + auto-demo
+   CONSTITUTIONAL DETECTIVE — v2.3
+   + term input mechanic for WITNESS cards
    ============================================================ */
 const spaces = [
  ["START","start","🚩"],["CASE FILE","case","📁"],["EVIDENCE","evidence","🔎"],["CONSTITUTION","constitution","📜"],
@@ -223,7 +217,9 @@ const cards = [
  {type:"CONSTITUTION",country:"RUSSIA",title:"THE CONSTITUTIONAL COURT",text:"An applicant argues that a law applied in a particular case violates constitutional rights. The applicant seeks constitutional review rather than merely asking an ordinary court to reinterpret the statute.",ru:"Заявитель утверждает, что применённый закон нарушает конституционные права. Он добивается конституционной проверки.",q:"Which constitutional provision defines the principal powers of the Constitutional Court of the Russian Federation?",opts:["Article 125.","Article 31.","Article 80."],a:0,why:"Article 125 establishes the Constitutional Court's constitutional status and key powers, including constitutional review within the procedures and limits set by the Constitution and federal constitutional law.",ref:"Constitution of the Russian Federation, Article 125.",points:3},
  {type:"CROSS-COUNTRY",country:"COMPARATIVE LAW",title:"ONE RIGHT, THREE MODELS",text:"A peaceful protest is restricted on public-order grounds. Your team must decide whether the restriction is constitutional in each of the three systems — and note that the answer may DIFFER.",ru:"Мирное собрание ограничено по мотивам общественного порядка. Команда должна решить, конституционно ли ограничение в каждой из трёх систем — и ответы могут различаться.",crossCountry:true,q:"Choose the verdict for each country:",answers:{RU:"partial",US:"legal",DE:"legal"},why:"Russia (Art. 31): peaceful assembly is protected, but the notification/permitting framework is stricter — courts often find restrictions lawful if the procedure was violated. USA (1st Amend.): peaceful protest is strongly protected; prior restraints are viewed with suspicion. Germany (Art. 8 GG): assembly is protected; notification (not permission) is generally required, and bans require a legal basis and proportionality.",ref:"Russian Constitution Art. 31; U.S. First Amendment; German Basic Law Art. 8.",points:4},
  {type:"EVIDENCE",country:"EVIDENCE ROOM",title:"THE MISSING WARRANT",text:"The investigation file contains a police report describing a search of a private home. The file contains no warrant and no explanation of an emergency exception. The defence asks the team to identify the evidentiary gap.",ru:"В деле есть протокол обыска частного дома. Ордера нет, объяснения срочности тоже нет. Защита просит найти пробел в доказательствах.",q:"What is the most important question to investigate next?",opts:["Whether the search was authorised by a valid warrant or fell within a recognised exception.","Whether the officers liked the suspect.","Whether the search took place during office hours."],a:0,why:"The legality of a search depends on the applicable constitutional and statutory framework, including warrant requirements and recognised exceptions. The absence of a warrant is important, but the legal analysis must check whether an exception applies.",ref:"U.S. Constitution, Fourth Amendment; compare domestic search safeguards in the other jurisdictions.",points:2},
- {type:"WITNESS",country:"WITNESS STATEMENT",title:"THE UNRELIABLE WITNESS",text:"A witness claims that the protest was violent. However, the witness was not present at the scene and relies entirely on a social media post shared by another person.",ru:"Свидетель утверждает, что протест был насильственным. Однако он не был на месте и опирается на пост в соцсетях.",q:"How should the legal team treat this statement?",opts:["As indirect information that requires verification and corroboration.","As conclusive proof of violence.","As automatically inadmissible in every legal system."],a:0,why:"The statement is hearsay-like information. Its evidentiary status depends on the applicable procedural rules. The team should verify the original source and seek independent corroboration.",ref:"Investigative reasoning exercise; evidentiary admissibility depends on the relevant procedural law.",points:2}
+ 
+ // НОВАЯ КАРТОЧКА ДЛЯ WITNESS
+ {type:"WITNESS",country:"WITNESS STATEMENT",title:"THE EXPERT WITNESS",text:"A witness who is qualified by knowledge, skill, experience, training, or education may testify in the form of an opinion or otherwise if their specialized knowledge will help the trier of fact to understand the evidence or to determine a fact in issue.",ru:"Свидетель, обладающий знаниями, навыками или опытом, может давать показания в форме мнения, если его специализированные знания помогут суду разобраться в доказательствах.",q:"Enter the legal term for this type of witness:",term:"EXPERT WITNESS",aliases:["expert witness","expert","свидетель-эксперт","эксперт"],why:"An expert witness is permitted to offer opinion testimony based on their specialized knowledge, unlike a lay witness who is generally limited to facts they perceived firsthand.",ref:"Federal Rule of Evidence 702 (USA); similar provisions exist in other jurisdictions.",points:2}
 ];
 
 const SAVE_KEY = "const_detective_save_v4";
@@ -568,13 +564,25 @@ function showCard(card, tileIdx = null, preview = false){
   card._preview = !!preview;
 
   const isCross = !!card.crossCountry;
+  const isInput = !!card.term; // НОВЫЙ ФЛАГ: карточка с вводом текста
 
-  const optionsHtml = isCross
-    ? renderCrossCountryOptions(card)
-    : card.opts.map((o, i) =>
+  // Генерируем HTML для вариантов ответа ИЛИ для поля ввода
+  let optionsHtml = "";
+  if (isInput) {
+    optionsHtml = `
+      <div class="input-wrap" style="margin: 15px 0;">
+        <input type="text" id="termInput" class="setup-input" style="width:100%; padding:12px; font-size:16px; border-radius:8px; border:1px solid var(--gold); background:#0d1726; color:white;" placeholder="Type your answer here..." autocomplete="off">
+      </div>
+      <div id="termFeedback" style="display:none; margin-top:10px; font-weight:bold; font-family:Arial,sans-serif;"></div>
+    `;
+  } else if (isCross) {
+    optionsHtml = renderCrossCountryOptions(card);
+  } else {
+    optionsHtml = card.opts.map((o, i) =>
         `<button class="option" data-choice="${i}" onclick="selectOption(${i})">
            <strong>${String.fromCharCode(65+i)}.</strong> ${escapeHtml(o)}
          </button>`).join("");
+  }
 
   showModal(`
     <div class="modal-top">
@@ -589,20 +597,21 @@ function showCard(card, tileIdx = null, preview = false){
     <div class="translation">${escapeHtml(card.ru)}</div>
     <div class="question">
       ${escapeHtml(card.q)}
-      ${isCross ? '' : `<button class="speak-btn" onclick='speakText(${escapeAttr(card.q)})'>🔊</button>`}
+      ${isCross || isInput ? '' : `<button class="speak-btn" onclick='speakText(${escapeAttr(card.q)})'>🔊</button>`}
     </div>
     <div class="timer-bar hidden" id="timerWrap">
       <div class="timer-fill" id="timerFill"></div>
     </div>
     <div class="timer-text hidden" id="timerText"></div>
-    <div class="${isCross ? 'country-grid' : 'options'}" id="optionsContainer">
+    <div class="${isCross ? 'country-grid' : (isInput ? '' : 'options')}" id="optionsContainer">
       ${optionsHtml}
     </div>
     <div class="feedback" id="feedback"></div>
     <div class="small">
       ${isCross
         ? 'LEGAL TASK · Choose the strongest verdict for each country. Correct = up to ' + card.points + ' Legal Points.'
-        : 'LEGAL TASK · Select the strongest answer, then explain your reasoning. Correct = up to ' + card.points + ' Legal Points.'}
+        : (isInput ? 'LEGAL TASK · Type the correct legal term. Correct = ' + card.points + ' Legal Points.' 
+        : 'LEGAL TASK · Select the strongest answer, then explain your reasoning. Correct = up to ' + card.points + ' Legal Points.')}
     </div>
     <div class="modal-actions">
       <button class="btn secondary" onclick="closeModal()">CLOSE</button>
@@ -613,6 +622,22 @@ function showCard(card, tileIdx = null, preview = false){
   if(isCross){
     document.querySelectorAll(".country-option").forEach(el => {
       el.onclick = () => selectCountryVerdict(el);
+    });
+  }
+
+  // Активируем кнопку подтверждения, как только игрок начнет вводить текст
+  if (isInput) {
+    const input = document.getElementById("termInput");
+    input.focus();
+    input.addEventListener("input", () => {
+      document.getElementById("finishCard").disabled = input.value.trim().length === 0;
+    });
+    // Обработка нажатия Enter
+    input.addEventListener("keypress", (e) => {
+      if (e.key === "Enter" && input.value.trim().length > 0) {
+        e.preventDefault();
+        document.getElementById("finishCard").click();
+      }
     });
   }
 
@@ -669,6 +694,21 @@ function useHint(){
   if(answered || !lastCard || lastCard._preview) return;
   const p = players[current];
   if(p.score < 1){ alert("Need at least 1 LP for a hint."); return; }
+  
+  // НОВАЯ ПРОВЕРКА: если это карточка с вводом текста, подсказка просто дает первую букву
+  if (lastCard.term) {
+    p.score -= 1;
+    renderPlayers();
+    const firstLetter = lastCard.term.charAt(0).toUpperCase();
+    const hintText = `The answer starts with "<b>${firstLetter}</b>" and has ${lastCard.term.length} letters.`;
+    document.getElementById("termFeedback").style.display = "block";
+    document.getElementById("termFeedback").innerHTML = `💡 <b>Hint:</b> ${hintText}`;
+    document.getElementById("hintBtn").disabled = true;
+    log(`💡 ${p.name} used a hint (−1 LP).`);
+    saveGame();
+    return;
+  }
+
   p.score -= 1;
   renderPlayers();
   const fb = document.getElementById("feedback");
@@ -739,10 +779,30 @@ function finishCard(){
   stopTimer();
   const p = players[current];
   const isCross = !!lastCard.crossCountry;
+  const isInput = !!lastCard.term;
   let good = false;
   let earned = 0;
+  let userAnswer = "";
 
-  if(isCross){
+  if (isInput) {
+    const inputEl = document.getElementById("termInput");
+    userAnswer = inputEl ? inputEl.value.trim() : "";
+    
+    // Проверка правильности ответа (без учета регистра и пробелов)
+    const normalize = (str) => str.toLowerCase().replace(/[^a-zа-яё0-9]/gi, '');
+    const normalizedUser = normalize(userAnswer);
+    const validAnswers = lastCard.aliases ? lastCard.aliases.map(normalize) : [];
+    // Добавляем основной ответ в список правильных, если его там нет
+    if (!validAnswers.includes(normalize(lastCard.term))) {
+      validAnswers.push(normalize(lastCard.term));
+    }
+
+    good = validAnswers.includes(normalizedUser);
+    earned = good ? lastCard.points : 0;
+    
+    // Блокируем инпут после ответа
+    if (inputEl) inputEl.disabled = true;
+  } else if (isCross) {
     const correct = lastCard.answers;
     const allRight = ["RU","US","DE"].every(c => CROSS_STATE[c] === correct[c]);
     const anyRight = ["RU","US","DE"].some(c => CROSS_STATE[c] === correct[c]);
@@ -768,7 +828,19 @@ function finishCard(){
   const fb = document.getElementById("feedback");
   fb.className = "feedback show " + (good ? "" : "wrongfb");
 
-  if(isCross){
+  if (isInput) {
+    // Вывод результата для текстового ввода
+    const correctAnswerText = lastCard.term;
+    fb.innerHTML = `
+      <strong>${lastCard._preview ? "PREVIEW — no points awarded" :
+        (good ? "Correct! +" + earned + " LP" : "Incorrect. No points awarded.")}</strong><br>
+      <div style="margin:10px 0; font-size:15px;">
+        Your answer: <span style="color:${good ? 'var(--green)' : 'var(--red)'}">${escapeHtml(userAnswer)}</span><br>
+        Correct term: <span style="color:var(--gold); font-weight:bold;">${escapeHtml(correctAnswerText)}</span>
+      </div>
+      ${lastCard.why}<br><br>
+      <span style="color:#d9bd80">Authority:</span> ${lastCard.ref}`;
+  } else if(isCross) {
     const rows = ["RU","US","DE"].map(c => {
       const ok = CROSS_STATE[c] === lastCard.answers[c];
       return `<div style="margin:4px 0">
