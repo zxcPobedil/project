@@ -6,26 +6,26 @@
 <title>Constitutional Detective</title>
 <style>
 :root{
- /* Темная тема по умолчанию */
- --bg:#0b1220;--panel:#121e31;--panel2:#192941;--gold:#e0b866;--cream:#f3ead7;
+ /* Темная тема по умолчанию (полупрозрачные элементы) */
+ --bg:#0b1220;--panel:rgba(18, 30, 49, 0.75);--panel2:rgba(25, 41, 65, 0.85);--gold:#e0b866;--cream:#f3ead7;
  --muted:#aab6c7;--red:#a94b52;--green:#5ca78b;--line:#30415a;--blue:#6f91c7;
- --tile-bg:linear-gradient(145deg,#20334d,#17263b);--tile-line:#40516a;--center-bg:radial-gradient(circle,#20334c,#101a2a 75%);
- --modal-bg:linear-gradient(145deg,#1a2b43,#101a2a);--option-bg:#17263a;--option-hover:#3a3428;
- --fb-bg:#102b28;--fb-line:#477d70;--wrong-bg:#351f27;--wrong-line:#92505b;--text:#f3ead7;
+ --tile-bg:linear-gradient(145deg, rgba(32,51,77,0.7), rgba(23,38,59,0.7));--tile-line:rgba(64,81,106,0.6);--center-bg:radial-gradient(circle,rgba(32,51,76,0.75),rgba(16,26,42,0.75) 75%);
+ --modal-bg:linear-gradient(145deg,rgba(26,43,67,0.9),rgba(16,26,42,0.9));--option-bg:rgba(23,38,58,0.8);--option-hover:rgba(58,52,40,0.9);
+ --fb-bg:rgba(16,43,40,0.9);--fb-line:rgba(71,125,112,0.7);--wrong-bg:rgba(53,31,39,0.9);--wrong-line:rgba(146,80,91,0.7);--text:#f3ead7;
 }
 [data-theme="light"] {
- /* Светлая бело-розовая тема */
- --bg:#fff5f7;--panel:#ffffff;--panel2:#ffe4e8;--gold:#d15a7b;--cream:#4a1f2a;
- --muted:#a07d8a;--red:#e11d48;--green:#059669;--line:#fecdd3;--blue:#818cf8;
- --tile-bg:linear-gradient(145deg,#fff0f3,#fffafb);--tile-line:#fbcfe8;--center-bg:radial-gradient(circle,#fff0f3,#ffffff 75%);
- --modal-bg:linear-gradient(145deg,#ffffff,#fff5f7);--option-bg:#fffafb;--option-hover:#ffe4e8;
- --fb-bg:#dcfce7;--fb-line:#86efac;--wrong-bg:#ffe4e6;--wrong-line:#fda4af;--text:#4a1f2a;
+ /* Светлая тема (полупрозрачные элементы) */
+ --bg:#fff5f7;--panel:rgba(255, 255, 255, 0.85);--panel2:rgba(255, 228, 232, 0.9);--gold:#d15a7b;--cream:#4a1f2a;
+ --muted:#a07d8a;--red:#e11d48;--green:#059669;--line:rgba(254, 205, 211, 0.8);--blue:#818cf8;
+ --tile-bg:linear-gradient(145deg,rgba(255,240,243,0.85),rgba(255,250,251,0.85));--tile-line:rgba(251,207,232,0.7);--center-bg:radial-gradient(circle,rgba(255,240,243,0.9),rgba(255,255,255,0.9) 75%);
+ --modal-bg:linear-gradient(145deg,rgba(255,255,255,0.95),rgba(255,245,247,0.95));--option-bg:rgba(255,250,251,0.85);--option-hover:rgba(255,228,232,0.9);
+ --fb-bg:rgba(220,252,231,0.9);--fb-line:rgba(134,239,172,0.7);--wrong-bg:rgba(255,228,230,0.9);--wrong-line:rgba(253,164,175,0.7);--text:#4a1f2a;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
-  /* ФОН С КАРТИНКОЙ (темная тема) */
-  background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('background.jpg');
+  /* ТВОЯ КАРТИНКА НА ФОНЕ */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('background.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -35,14 +35,16 @@ body{
   min-height:100vh;
   transition:background 0.3s, color 0.3s;
 }
-/* ФОН С КАРТИНКОЙ (светлая тема - поверх картинки бело-розовый слой) */
 [data-theme="light"] body {
-  background-image: linear-gradient(rgba(255, 245, 247, 0.9), rgba(255, 245, 247, 0.9)), url('background.jpg');
+  /* В светлой теме поверх картинки бело-розовый полупрозрачный слой */
+  background-image: linear-gradient(rgba(255, 245, 247, 0.8), rgba(255, 245, 247, 0.8)), url('background.jpg');
 }
 
 button,input{font:inherit}
 button{cursor:pointer}
-.top{padding:22px 4vw 14px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top{padding:22px 4vw 14px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);flex-wrap:wrap; background: rgba(11, 18, 32, 0.4); backdrop-filter: blur(8px);}
+[data-theme="light"] .top { background: rgba(255, 245, 247, 0.6); }
+
 .brand{font-size:clamp(22px,3vw,34px);letter-spacing:2px;color:var(--gold);font-weight:bold}
 .tag{font:11px Arial,sans-serif;letter-spacing:2px;color:var(--muted);margin-top:5px}
 .top-right{display:flex;align-items:center;gap:12px}
@@ -57,10 +59,21 @@ h1{font-size:clamp(27px,4vw,46px);margin:0 0 8px;line-height:1.05}
 .btn{border:1px solid var(--gold);background:var(--gold);color:#fff;padding:11px 16px;border-radius:8px;font:bold 12px Arial,sans-serif;letter-spacing:.7px;transition:all 0.2s}
 [data-theme="light"] .btn{color:#fff}
 .btn.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.secondary:hover{background:rgba(255,255,255,0.1)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ПАНЕЛИ С ПРОЗРАЧНОСТЬЮ И РАЗМЫТИЕМ (GLASSMORPHISM) */
 .layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:18px;align-items:start}
-.board-wrap,.side-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,0.3);transition:background 0.3s, border-color 0.3s}
+.board-wrap,.side-card{
+  background:var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.3);
+  transition:background 0.3s, border-color 0.3s;
+}
 [data-theme="light"] .board-wrap, [data-theme="light"] .side-card{box-shadow:0 16px 40px rgba(0,0,0,0.05)}
 .board-wrap{padding:14px}
 .board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(70px,1fr));gap:5px;min-height:650px}
@@ -76,7 +89,7 @@ h1{font-size:clamp(27px,4vw,46px);margin:0 0 8px;line-height:1.05}
 .tile.owned{box-shadow:inset 0 0 0 2px var(--gold)}
 .pawns{display:flex;justify-content:center;gap:2px;flex-wrap:wrap;min-height:14px}
 .pawn{width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px #000;transition:transform .15s}
-.center{grid-column:2/8;grid-row:2/8;background:var(--center-bg);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0}
+.center{grid-column:2/8;grid-row:2/8;background:var(--center-bg);backdrop-filter: blur(8px);-webkit-backdrop-filter: blur(8px);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0}
 .center h2{font-size:clamp(18px,2.2vw,28px);letter-spacing:2px;color:var(--gold);margin:7px 0}
 .center p{font:12px/1.5 Arial,sans-serif;color:var(--muted);max-width:370px}
 .flags{font-size:25px;letter-spacing:8px;margin:7px}
@@ -100,9 +113,10 @@ h1{font-size:clamp(27px,4vw,46px);margin:0 0 8px;line-height:1.05}
 .log{max-height:120px;overflow-y:auto;font:11px/1.5 Arial,sans-serif;color:var(--muted);background:rgba(0,0,0,0.2);border-radius:8px;padding:8px;margin-top:8px;border:1px solid var(--line)}
 [data-theme="light"] .log {background:rgba(255,255,255,0.5);}
 .log p{margin:0 0 3px}
+
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:10;overflow:auto}
 .overlay.show{display:flex}
-.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--modal-bg);border:1px solid var(--gold);border-radius:16px;padding:24px;box-shadow:0 25px 80px rgba(0,0,0,0.5);color:var(--text);transition:background 0.3s}
+.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--modal-bg);backdrop-filter: blur(16px);-webkit-backdrop-filter: blur(16px);border:1px solid var(--gold);border-radius:16px;padding:24px;box-shadow:0 25px 80px rgba(0,0,0,0.6);color:var(--text);transition:background 0.3s}
 .modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
 .kicker{font:11px Arial,sans-serif;letter-spacing:2px;color:var(--gold)}
 .close{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:50%;width:32px;height:32px;transition:all 0.2s}
@@ -346,7 +360,6 @@ let maxRounds = 3;
 const cardPool = [];
 const termPool = [];
 
-// Алгоритм перемешивания Фишера-Йетса
 function shuffleArray(array) {
   for (let i = array.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -355,14 +368,10 @@ function shuffleArray(array) {
   return array;
 }
 
-// Инициализация пулов при новой игре
 function resetPools() {
   cardPool.length = 0;
   termPool.length = 0;
-  
-  // Заполняем и перемешиваем карточки
   shuffleArray([...cards]).forEach(c => cardPool.push(c));
-  // Заполняем и перемешиваем термины
   shuffleArray([...colloquiumTerms]).forEach(t => termPool.push(t));
 }
 
@@ -543,7 +552,7 @@ function startGame(){
   answered = false;
   maxRounds = Math.max(1, parseInt(document.getElementById("roundsInput").value) || 3);
   
-  resetPools(); // Перемешиваем вопросы перед началом
+  resetPools();
   
   resetDice();
   document.getElementById("rollMessage").textContent = "Roll the dice to begin.";
@@ -665,7 +674,6 @@ function landOnSpace(){
   showEvent("END OF TURN", "Nothing to investigate here. The turn ends.", 0);
 }
 
-// ВЫБОР КАРТОЧКИ БЕЗ ПОВТОРОВ
 function pickCard(type){
   let pool = [];
   
@@ -679,7 +687,6 @@ function pickCard(type){
     return selected;
   }
 
-  // Определяем, какие типы подходят
   let allowedTypes = [];
   if (type === "case") allowedTypes = ["CASE FILE"];
   else if (type === "constitution") allowedTypes = ["CONSTITUTION", "LEGAL AUDIT"];
@@ -687,21 +694,18 @@ function pickCard(type){
   else if (type === "court") allowedTypes = ["COURT"];
   else if (type === "evidence") allowedTypes = ["EVIDENCE"];
 
-  // Ищем подходящие карточки в общем пуле
   const matchingIndices = [];
   cardPool.forEach((c, i) => {
     if (allowedTypes.includes(c.type)) matchingIndices.push(i);
   });
 
-  // Если пул пуст - пересоздаем
   if (matchingIndices.length === 0) {
     if (cardPool.length === 0) shuffleArray([...cards]).forEach(c => cardPool.push(c));
     let fallbackIndex = cardPool.findIndex(c => allowedTypes.includes(c.type));
-    if (fallbackIndex === -1) fallbackIndex = 0; // Если вообще нет совпадений, берем первую
+    if (fallbackIndex === -1) fallbackIndex = 0;
     return JSON.parse(JSON.stringify(cardPool.splice(fallbackIndex, 1)[0]));
   }
 
-  // Выбираем случайный из оставшихся и удаляем из пула
   const randIdx = matchingIndices[Math.floor(Math.random() * matchingIndices.length)];
   return JSON.parse(JSON.stringify(cardPool.splice(randIdx, 1)[0]));
 }
@@ -851,11 +855,11 @@ function finishCard(){
     const correct = lastCard.answers;
     const allRight = ["RU","US","DE"].every(c => CROSS_STATE[c] === correct[c]);
     good = allRight;
-    earned = allRight ? 2 : 0; // Теперь только 2 или 0, частичных баллов нет
+    earned = allRight ? 2 : 0;
   } else {
     if(chosen === null) return;
     good = chosen === lastCard.a;
-    earned = good ? 2 : 0; // Всегда 2 или 0
+    earned = good ? 2 : 0;
   }
 
   if(lastCard._preview){
