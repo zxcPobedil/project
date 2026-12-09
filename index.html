@@ -212,7 +212,6 @@ h1{font-size:clamp(27px,4vw,46px);margin:0 0 8px;line-height:1.05}
 </style>
 </head>
 <body>
-<!-- Положи пять своих MP4-файлов рядом с index.html. Названия файлов указаны в списке ниже. -->
 <video class="background-video" id="backgroundVideo" autoplay muted loop playsinline aria-hidden="true">
   <source id="backgroundVideoSource" src="01-courtroom.mp4" type="video/mp4">
 </video>
@@ -322,33 +321,123 @@ backgroundSelect.addEventListener("change", () => {
 // --- БАЗА ТЕРМИНОВ ДЛЯ КОЛЛОКВИУМА ---
 const colloquiumTerms = [
   {
-    title: "THE EXPERT WITNESS",
-    text: "A witness who is qualified by knowledge, skill, experience, training, or education may testify in the form of an opinion or otherwise if their specialized knowledge will help the trier of fact to understand the evidence or to determine a fact in issue.",
-    q: "Enter the legal term for this type of witness:",
-    term: "EXPERT WITNESS",
-    aliases: ["expert witness", "expert", "свидетель-эксперт", "эксперт"],
-    why: "An expert witness is permitted to offer opinion testimony based on their specialized knowledge, unlike a lay witness who is generally limited to facts they perceived firsthand.",
-    ref: "Federal Rule of Evidence 702 (USA); similar provisions exist in other jurisdictions.",
+    title: "",
+    text: "Специальный орган учредительной власти в РФ, созываемый при поддержке 3/5 голосов от общего числа членов Совета Федерации и депутатов Государственной Думы для пересмотра глав 1, 2 или 9 Конституции РФ. Он либо подтверждает неизменность Конституции, либо разрабатывает проект новой.",
+    q: "Введите юридический термин для этого органа:",
+    term: "КОНСТИТУЦИОННОЕ СОБРАНИЕ",
+    aliases: ["конституционное собрание", "собрание"],
+    why: "Согласно ст. 135 Конституции РФ, Конституционное Собрание созывается для пересмотра положений глав 1, 2 и 9.",
+    ref: "Ст. 135 Конституции РФ",
     points: 2
   },
   {
-    title: "THE HEARSAY RULE",
-    text: "An out-of-court statement offered to prove the truth of the matter asserted. In general, such statements are inadmissible because the declarant is not in court to be cross-examined and the statement is not made under oath.",
-    q: "Enter the legal term for this concept:",
-    term: "HEARSAY",
-    aliases: ["hearsay", "hearsay rule", "слухи", "показания с чужих слов"],
-    why: "The hearsay rule generally prohibits out-of-court statements offered to prove the truth of the matter, though numerous exceptions exist under the Federal Rules of Evidence.",
-    ref: "Federal Rule of Evidence 801-807 (USA).",
+    title: "",
+    text: "Установленное Конституцией РФ и законом право гражданина быть избранным в органы государственной власти и органы местного самоуправления (в отличие от права избирать).",
+    q: "Введите юридический термин:",
+    term: "ПАССИВНОЕ ИЗБИРАТЕЛЬНОЕ ПРАВО",
+    aliases: ["пассивное избирательное право", "право быть избранным"],
+    why: "Пассивное избирательное право — право быть избранным (ч. 2 ст. 32 Конституции РФ).",
+    ref: "Ч. 2 ст. 32 Конституции РФ",
     points: 2
   },
   {
-    title: "THE BURDEN OF PROOF",
-    text: "The obligation of a party to prove a disputed fact or facts at trial. In criminal cases, the prosecution must prove guilt beyond a reasonable doubt, while in civil cases, the plaintiff usually must prove their case by a preponderance of the evidence.",
-    q: "Enter the legal term for this obligation:",
-    term: "BURDEN OF PROOF",
-    aliases: ["burden of proof", "burden", "бремя доказывания", "обязанность доказывания"],
-    why: "The burden of proof determines which party is responsible for proving the elements of a claim or charge, and it sets the standard of proof required to meet that burden.",
-    ref: "Various common law jurisdictions; see, e.g., Federal Rules of Evidence.",
+    title: "",
+    text: "Это среднее число избирателей, приходящееся на один депутатский мандат, рассчитываемое как отношение общего числа избирателей к числу замещаемых мандатов.",
+    q: "Введите юридический термин:",
+    term: "НОРМА ПРЕДСТАВИТЕЛЬСТВА",
+    aliases: ["норма представительства", "избирательная квота", "квота"],
+    why: "Норма представительства (избирательная квота) определяет среднее число избирателей на один мандат.",
+    ref: "Норма представительства",
+    points: 2
+  },
+  {
+    title: "",
+    text: "Всенародное голосование граждан по законопроектам, действующим законам и другим вопросам государственного значения, являющееся наряду со свободными выборами высшим непосредственным выражением власти народа.",
+    q: "Введите юридический термин:",
+    term: "РЕФЕРЕНДУМ",
+    aliases: ["референдум"],
+    why: "Референдум — всенародное голосование по важнейшим вопросам государственной жизни (ч. 3 ст. 3 Конституции РФ).",
+    ref: "Ч. 3 ст. 3 Конституции РФ",
+    points: 2
+  },
+  {
+    title: "",
+    text: "Недобросовестная перекройка границ избирательных округов в США перед выборами с целью искусственно дать преимущество одной партии или ослабить голоса определённой группы избирателей.",
+    q: "Введите юридический термин:",
+    term: "ДЖЕРРИМЕНДЕРИНГ (GERRYMANDERING)",
+    aliases: ["джерримендеринг", "gerrymandering"],
+    why: "Джерримендеринг — манипуляция границами округов для получения политического преимущества.",
+    ref: "США | Избирательное право",
+    points: 2
+  },
+  {
+    title: "",
+    text: "Судебная доктрина Верховного суда США, распространяющая гарантии федерального Билля о правах на власти отдельных штатов через положение о надлежащей правовой процедуре Четырнадцатой поправки.",
+    q: "Введите юридический термин:",
+    term: "ДОКТРИНА ИНКОРПОРАЦИИ (INCORPORATION DOCTRINE)",
+    aliases: ["доктрина инкорпорации", "инкорпорация", "incorporation doctrine"],
+    why: "Доктрина инкорпорации позволяет применять федеральные гарантии прав к штатам.",
+    ref: "США | Основные права и свободы граждан",
+    points: 2
+  },
+  {
+    title: "",
+    text: "Собирательное название первых десяти поправок к Конституции США (ратифицированных в 1791 году), закрепляющих основные права и свободы человека и гражданина (свободу слова, религии, прессы, право на оружие, защиту от необоснованных обысков и др.).",
+    q: "Введите юридический термин:",
+    term: "БИЛЛЬ О ПРАВАХ (BILL OF RIGHTS)",
+    aliases: ["билль о правах", "bill of rights"],
+    why: "Билль о правах — первые десять поправок к Конституции США.",
+    ref: "США | Основные права и свободы граждан",
+    points: 2
+  },
+  {
+    title: "",
+    text: "Факультативный субъект, осуществляющий контроль за голосованием и подсчётом голосов.",
+    q: "Введите юридический термин:",
+    term: "НАБЛЮДАТЕЛЬ",
+    aliases: ["наблюдатель", "наблюдатель на выборах", "election observer"],
+    why: "Наблюдатель осуществляет контроль за ходом голосования и подсчетом голосов.",
+    ref: "Россия | Избирательное право",
+    points: 2
+  },
+  {
+    title: "",
+    text: "Запрет, установленный ч. 3 ст. 79 Основного закона ФРГ, на изменение норм о делении федерации на земли, об участии земель в законодательстве, а также о принципах, закреплённых в статьях 1 и 20 (человеческое достоинство, демократическое и социальное правовое государство, разделение властей, республиканская форма правления).",
+    q: "Введите юридический термин:",
+    term: "«ВЕЧНАЯ ОГОВОРКА» (EWIGKEITSKLAUSEL)",
+    aliases: ["вечная оговорка", "оговорка о вечности", "ewigkeitsklausel"],
+    why: "Вечная оговорка защищает фундаментальные принципы от изменения.",
+    ref: "Германия | Внесение поправок в Конституцию",
+    points: 2
+  },
+  {
+    title: "",
+    text: "Закреплённое в ст. 16a Основного закона ФРГ особое субъективное право политически преследуемых лиц на защиту от преследования. Является исторически первым конституционно закреплённым институтом такого рода в мире.",
+    q: "Введите юридический термин:",
+    term: "ПРАВО УБЕЖИЩА (ASYLRECHT)",
+    aliases: ["право убежища", "убежище", "asylrecht"],
+    why: "Право убежища защищает политически преследуемых лиц (ст. 16a Основного закона ФРГ).",
+    ref: "Германия | Основные права и свободы граждан",
+    points: 2
+  },
+  {
+    title: "",
+    text: "Это возможность действовать по собственному усмотрению без вмешательства со стороны других лиц, включая государство.",
+    q: "Введите юридический термин:",
+    term: "НЕГАТИВНАЯ СВОБОДА",
+    aliases: ["негативная свобода"],
+    why: "Негативная свобода означает независимость от внешнего вмешательства.",
+    ref: "Россия | Основные права и свободы граждан",
+    points: 2
+  },
+  {
+    title: "",
+    text: "Это права, для реализации которых требуются активные действия государства, включая финансовые затраты.",
+    q: "Введите юридический термин:",
+    term: "ПОЗИТИВНЫЕ ПРАВА",
+    aliases: ["позитивные права"],
+    why: "Позитивные права требуют активных действий со стороны государства.",
+    ref: "Россия | Основные права и свободы граждан",
     points: 2
   }
 ];
@@ -370,32 +459,22 @@ const cards = [
 {"type":"CROSS COUNTRY","country":"RUSSIAN FEDERATION","title":"Capital punishment as a criminal penalty","text":"A jury convicts a defendant of aggravated murder, and the prosecution seeks a death sentence.","q":"How do the constitutional positions on capital punishment differ among Germany, Russia and the United States?","opts":["The German Basic Law expressly abolishes capital punishment; the Russian Constitution refers to it subject to constitutional and judicial restrictions; capital punishment remains legally available in some US jurisdictions.","Capital punishment is expressly prohibited in both Russia and Germany and is unavailable throughout the United States.","Capital punishment is prohibited in all three countries."],"a":0,"why":"The correct answer is: The German Basic Law expressly abolishes capital punishment; the Russian Constitution refers to it subject to constitutional and judicial restrictions; capital punishment remains legally available in some US jurisdictions.","ref":"Art. 102 of the German Basic Law; Art. 20(2) of the Russian Constitution + Ruling of the Constitutional Court of Russia No. 1344-O-R of 19.11.2009; US practice","points":2},
 {"type":"CROSS COUNTRY","country":"RUSSIAN FEDERATION","title":"Firearm possession as a constitutional right","text":"A citizen challenges strict restrictions on purchasing and possessing a handgun for self-defence, arguing that firearm ownership is expressly protected as a fundamental constitutional right.","q":"In which country is an individual right to keep and bear arms expressly protected by the constitutional text?","opts":["In the United States, under the Second Amendment; no equivalent general constitutional right is expressly set out in the Russian or German constitutional texts.","In both the United States and Germany, but not in Russia.","In all three countries."],"a":0,"why":"The correct answer is: In the United States, under the Second Amendment; no equivalent general constitutional right is expressly set out in the Russian or German constitutional texts.","ref":"Second Amendment to the US Constitution; Russian and German legislation","points":2},
 {"type":"LEGAL AUDIT","country":"UNITED STATES","title":"A 27-year-old US Senator","text":"A 27-year-old natural-born US citizen wins election to the Senate. The Senate swears the person in, reasoning that the minimum age of 25 applies to both chambers of Congress.","q":"Identify the legal error.","opts":["A Senator must be at least 30 years old; the 25-year minimum applies to the House of Representatives.","Only a naturalised citizen may serve as a Senator.","US Senators are appointed by state governors rather than elected."],"a":0,"why":"The correct answer is: A Senator must be at least 30 years old; the 25-year minimum applies to the House of Representatives.","ref":"Art. I, Sec. 3 of the US Constitution","points":2},
-{"type":"COLLOQUIUM","country":"CONSTITUTIONAL LAW","title":"Identify the legal concept","text":"A special constituent body established under Article 135 of the Russian Constitution, convened following approval by three-fifths of the total membership of the Federation Council and State Duma. It may either confirm that the Constitution should remain unchanged or draft a new Constitution.","q":"Which constitutional-law concept is described in the definition above?","opts":["Constitutional Assembly","Bill of Rights","Incorporation doctrine"],"a":0,"why":"The correct term is “Constitutional Assembly”.","ref":"Constitutional Assembly","points":2},
-{"type":"CASE FILE","country":"UNITED STATES","title":"An underage candidate for the House of Representatives","text":"A US state legislature enacts a law requiring candidates for the House of Representatives to be at least 30 years old, rather than the constitutional minimum of 25. The legislature argues that the higher threshold improves the quality of representation and falls within the state’s power to regulate elections. A 26-year-old candidate is denied registration.","q":"Is the state law consistent with the Constitution of the United States?","opts":["No. The age qualification is exhaustively prescribed by Article I, Section 2, and a state may not add further qualifications for membership of the House.","Yes. Under Article I, Section 4, a state may impose any candidate qualification it considers appropriate, provided that it pursues a legitimate objective.","The law is unconstitutional only to the extent that it raises the age threshold by more than two or three years."],"a":0,"why":"The correct answer is: No. The age qualification is exhaustively prescribed by Article I, Section 2, and a state may not add further qualifications for membership of the House.","ref":"Art. I of the US Constitution; US Supreme Court precedents; Powell v. McCormack, 1969","points":2},
+{"type":"LEGAL AUDIT","country":"UNITED STATES","title":"An underage candidate for the House of Representatives","text":"A US state legislature enacts a law requiring candidates for the House of Representatives to be at least 30 years old, rather than the constitutional minimum of 25. The legislature argues that the higher threshold improves the quality of representation and falls within the state’s power to regulate elections. A 26-year-old candidate is denied registration.","q":"Is the state law consistent with the Constitution of the United States?","opts":["No. The age qualification is exhaustively prescribed by Article I, Section 2, and a state may not add further qualifications for membership of the House.","Yes. Under Article I, Section 4, a state may impose any candidate qualification it considers appropriate, provided that it pursues a legitimate objective.","The law is unconstitutional only to the extent that it raises the age threshold by more than two or three years."],"a":0,"why":"The correct answer is: No. The age qualification is exhaustively prescribed by Article I, Section 2, and a state may not add further qualifications for membership of the House.","ref":"Art. I of the US Constitution; US Supreme Court precedents; Powell v. McCormack, 1969","points":2},
 {"type":"CASE FILE","country":"RUSSIAN FEDERATION","title":"Ballot access in a pre-trial detention facility","text":"A citizen is held in a pre-trial detention facility, but no final conviction has been entered. The facility administration refuses to include the person on the electoral roll, arguing that the person is “in custody”.","q":"Does a person held in pre-trial detention retain the right to vote under the Constitution of the Russian Federation?","opts":["No. The voting rights of anyone subject to pre-trial detention are suspended until the criminal proceedings are concluded.","Yes. Article 32(3) of the Russian Constitution disenfranchises only persons serving a custodial sentence pursuant to a court judgment; a remand prisoner retains the right to vote.","The answer depends on the seriousness of the alleged offence."],"a":1,"why":"The correct answer is: Yes. Article 32(3) of the Russian Constitution disenfranchises only persons serving a custodial sentence pursuant to a court judgment; a remand prisoner retains the right to vote.","ref":"Art. 32(3) of the Russian Constitution","points":2},
-{"type":"COLLOQUIUM","country":"CONSTITUTIONAL LAW","title":"Identify the legal concept","text":"The average number of voters represented by one elected seat, calculated by dividing the total number of voters by the number of seats to be filled.","q":"Which constitutional-law concept is described in the definition above?","opts":["Gerrymandering","Electoral quota / representation ratio","Positive rights"],"a":1,"why":"The correct term is “Electoral quota / representation ratio”.","ref":"Representation ratio","points":2},
 {"type":"LEGAL AUDIT","country":"GERMANY","title":"Deprivation of German citizenship by the Interior Ministry","text":"The German Federal Ministry of the Interior issues an administrative decision depriving a German-born citizen of German citizenship because of political activity abroad. As a result, the person becomes stateless.","q":"Identify the legal error.","opts":["Only the Federal Chancellor may deprive a person of German citizenship.","Article 16(1) prohibits deprivation of German citizenship; loss of citizenship may occur only pursuant to law and must not result in statelessness.","There is no error: the Interior Ministry may revoke citizenship for anti-state activity."],"a":1,"why":"The correct answer is: Article 16(1) prohibits deprivation of German citizenship; loss of citizenship may occur only pursuant to law and must not result in statelessness.","ref":"Art. 16(1) of the German Basic Law","points":2},
 {"type":"CROSS COUNTRY","country":"RUSSIAN FEDERATION","title":"Replacing a republic with a monarchy by constitutional amendment","text":"A proposal is made to replace the republican form of government with a monarchy through the constitutional amendment procedure in each country.","q":"In which country is such an amendment expressly barred by the Constitution, and in which countries could constitutional change formally be pursued through the applicable amendment or revision procedure?","opts":["It is barred in Germany by the eternity clause; in the United States it could formally be pursued under Article V, and in Russia only through the constitutional revision procedure under Article 135.","It is barred in both Russia and Germany but permitted in the United States.","It is barred in all three countries."],"a":0,"why":"The correct answer is: It is barred in Germany by the eternity clause; in the United States it could formally be pursued under Article V, and in Russia only through the constitutional revision procedure under Article 135.","ref":"Art. 79(3) of the German Basic Law; Art. V of the US Constitution and Art. 135 of the Russian Constitution","points":2},
-{"type":"COURT","country":"UNITED STATES","title":"Race-conscious university admissions (2023)","text":"Harvard University and the University of North Carolina considered applicants’ race in admissions in pursuit of student diversity. Students for Fair Admissions challenged these practices under the Fourteenth Amendment.","q":"What did the Supreme Court of the United States hold?","opts":["It upheld the universities’ policies, treating racial diversity as a compelling governmental interest sufficient in itself.","It held the challenged race-based admissions programmes unlawful under the Equal Protection Clause of the Fourteenth Amendment.","It allowed race-conscious admissions at private universities but prohibited them at public universities."],"a":1,"why":"The correct answer is: It held the challenged race-based admissions programmes unlawful under the Equal Protection Clause of the Fourteenth Amendment.","ref":"Fourteenth Amendment to the US Constitution; Students for Fair Admissions v. Harvard, 2023","points":2},
+{"type":"LEGAL AUDIT","country":"UNITED STATES","title":"Race-conscious university admissions (2023)","text":"Harvard University and the University of North Carolina considered applicants’ race in admissions in pursuit of student diversity. Students for Fair Admissions challenged these practices under the Fourteenth Amendment.","q":"What did the Supreme Court of the United States hold?","opts":["It upheld the universities’ policies, treating racial diversity as a compelling governmental interest sufficient in itself.","It held the challenged race-based admissions programmes unlawful under the Equal Protection Clause of the Fourteenth Amendment.","It allowed race-conscious admissions at private universities but prohibited them at public universities."],"a":1,"why":"The correct answer is: It held the challenged race-based admissions programmes unlawful under the Equal Protection Clause of the Fourteenth Amendment.","ref":"Fourteenth Amendment to the US Constitution; Students for Fair Admissions v. Harvard, 2023","points":2},
 {"type":"CASE FILE","country":"GERMANY","title":"Amending the German Basic Law by ordinary statute","text":"The German Bundestag adopts an ordinary federal statute establishing a new system of education funding which, in substance, alters the allocation of powers under the Basic Law. The legislature does not amend the text of the Basic Law, taking the view that a separate statute adopted by a two-thirds majority is sufficient.","q":"Is this method of changing constitutional rules compatible with Article 79 of the Basic Law?","opts":["Yes. A two-thirds majority is sufficient; the text of the Basic Law need not be amended.","No. Under Article 79(1), an amendment must expressly amend or supplement the text of the Basic Law; an indirect or “invisible” amendment is insufficient.","Yes, but only if the statute is also approved by a nationwide referendum."],"a":1,"why":"The correct answer is: No. Under Article 79(1), an amendment must expressly amend or supplement the text of the Basic Law; an indirect or “invisible” amendment is insufficient.","ref":"Art. 79(1) of the German Basic Law","points":2},
-{"type":"COLLOQUIUM","country":"CONSTITUTIONAL LAW","title":"Identify the legal concept","text":"The freedom to act at one’s own discretion without interference by other persons or the state.","q":"Which constitutional-law concept is described in the definition above?","opts":["Constitutional Assembly","Eternity clause (Ewigkeitsklausel)","Negative liberty"],"a":2,"why":"The correct term is “Negative liberty”.","ref":"Negative liberty","points":2},
 {"type":"COURT","country":"UNITED STATES","title":"Religious objections to school curriculum materials (2025)","text":"A school district includes books depicting same-sex families in its required curriculum and removes the option for parents to have their children excused from those lessons on religious grounds. Parents sue, relying on the Free Exercise Clause of the First Amendment.","q":"What position did the Supreme Court take in Mahmoud v. Taylor (2025)?","opts":["It dismissed the claim, holding that curriculum design is exclusively for school authorities and can never trigger parental religious-liberty interests.","It granted relief to the parents, finding that the district’s policy could burden their religious exercise and that they were entitled to seek preliminary relief from the no-opt-out policy.","It limited any right to opt out to members of traditional religious denominations recognised by the state."],"a":1,"why":"The correct answer is: It granted relief to the parents, finding that the district’s policy could burden their religious exercise and that they were entitled to seek preliminary relief from the no-opt-out policy.","ref":"First Amendment to the US Constitution; Mahmoud v. Taylor, 2025; Fourth Amendment to the US Constitution","points":2},
-{"type":"COLLOQUIUM","country":"CONSTITUTIONAL LAW","title":"Identify the legal concept","text":"A doctrine of the US Supreme Court through which most guarantees in the federal Bill of Rights are applied to the states via the Due Process Clause of the Fourteenth Amendment.","q":"Which constitutional-law concept is described in the definition above?","opts":["Incorporation doctrine","Negative liberty","Gerrymandering"],"a":0,"why":"The correct term is “Incorporation doctrine”.","ref":"Incorporation doctrine","points":2},
-{"type":"COLLOQUIUM","country":"CONSTITUTIONAL LAW","title":"Identify the legal concept","text":"A participant authorised to monitor voting and the counting of ballots at an election.","q":"Which constitutional-law concept is described in the definition above?","opts":["Electoral quota / representation ratio","Election observer","Bill of Rights"],"a":1,"why":"The correct term is “Election observer”.","ref":"Election observer","points":2},
 {"type":"COURT","country":"RUSSIAN FEDERATION","title":"The 2020 constitutional amendments and presidential term limits","text":"In March 2020, the President of the Russian Federation referred to the Constitutional Court a law amending Article 81, including a provision allowing a person who had previously served two presidential terms to stand for election again, and introducing an all-Russian vote.","q":"What conclusion did the Constitutional Court issue on 16 March 2020?","opts":["It found the amendment incompatible with Chapters 1 and 2 of the Constitution.","It found the relevant provisions compatible with the Constitution and confirmed the constitutionality of the procedure for their entry into force, including the all-Russian vote.","It held that the amendment could take effect only after a Constitutional Assembly had been convened."],"a":1,"why":"The correct answer is: It found the relevant provisions compatible with the Constitution and confirmed the constitutionality of the procedure for their entry into force, including the all-Russian vote.","ref":"Ruling of the Constitutional Court of Russia No. 1-Z of 16.03.2020; Art. 81 of the Russian Constitution","points":2},
-{"type":"COLLOQUIUM","country":"CONSTITUTIONAL LAW","title":"Identify the legal concept","text":"The collective name for the first ten amendments to the US Constitution, ratified in 1791, which protect fundamental rights and freedoms, including freedom of speech, religion and the press, the right to keep and bear arms, and protection against unreasonable searches.","q":"Which constitutional-law concept is described in the definition above?","opts":["Election observer","Bill of Rights","Gerrymandering"],"a":1,"why":"The correct term is “Bill of Rights”.","ref":"Bill of Rights","points":2},
 {"type":"COURT","country":"UNITED STATES","title":"TikTok restrictions and freedom of expression (2025)","text":"Congress enacts a law prohibiting TikTok from operating in the United States unless its foreign parent company divests the application. The company and users challenge the law under the First Amendment.","q":"What did the Supreme Court decide on 17 January 2025?","opts":["It held the law unconstitutional, ruling that freedom of expression on social media always outweighs national-security concerns relating to data collection.","It upheld the law, concluding that the divest-or-prohibition requirement was justified by the national-security interests identified by Congress and survived the applicable constitutional review.","It prohibited enforcement of the law against users over the age of 21."],"a":1,"why":"The correct answer is: It upheld the law, concluding that the divest-or-prohibition requirement was justified by the national-security interests identified by Congress and survived the applicable constitutional review.","ref":"First Amendment to the US Constitution; TikTok Inc. v. Garland, 17.01.2025","points":2},
 {"type":"LEGAL AUDIT","country":"UNITED STATES","title":"A city-wide handgun ban in Washington, DC","text":"The Washington, DC city council adopts a law completely prohibiting residents from keeping handguns in their homes for self-defence. A resident challenges the law.","q":"What is the constitutional defect in the city council’s legislation?","opts":["The Second Amendment protects an individual right to possess and carry arms; a blanket ban on keeping handguns at home for self-defence is unconstitutional.","There is no defect because local police powers allow a city to prohibit all firearms in the interests of public safety.","There is no defect because the Second Amendment restricts only the federal government and does not apply to local authorities."],"a":0,"why":"The correct answer is: The Second Amendment protects an individual right to possess and carry arms; a blanket ban on keeping handguns at home for self-defence is unconstitutional.","ref":"Second Amendment; District of Columbia v. Heller, 2008; McDonald v. Chicago, 2010","points":2},
-{"type":"COLLOQUIUM","country":"CONSTITUTIONAL LAW","title":"Identify the legal concept","text":"Rights whose effective enjoyment requires positive action by the state, often involving public expenditure or the provision of services.","q":"Which constitutional-law concept is described in the definition above?","opts":["Eternity clause (Ewigkeitsklausel)","Positive rights","Incorporation doctrine"],"a":1,"why":"The correct term is “Positive rights”.","ref":"Positive rights","points":2},
-{"type":"COLLOQUIUM","country":"CONSTITUTIONAL LAW","title":"Identify the legal concept","text":"The restriction in Article 79(3) of the German Basic Law prohibiting amendments that affect the federal structure and the principles enshrined in Articles 1 and 20, including human dignity, democracy, the rule of law and the social state.","q":"Which constitutional-law concept is described in the definition above?","opts":["Eternity clause (Ewigkeitsklausel)","Referendum","Passive electoral right (right to stand for election)"],"a":0,"why":"The correct term is “Eternity clause (Ewigkeitsklausel)”.","ref":"Eternity clause","points":2},
 {"type":"COURT","country":"GERMANY","title":"The classroom crucifix in Bavaria (1995)","text":"A Bavarian law requires a Christian crucifix to be displayed in every classroom of state primary schools. Non-Christian parents lodge a constitutional complaint, alleging an infringement of freedom of religion.","q":"What did the Federal Constitutional Court hold in the Kruzifix decision?","opts":["It upheld the law, treating the crucifix solely as a historical and cultural symbol of Bavaria.","It held the requirement unconstitutional because compulsory display infringed the state’s duty of ideological and religious neutrality and the negative freedom of religion.","It ruled that each classroom’s parents must decide the issue by majority vote."],"a":1,"why":"The correct answer is: It held the requirement unconstitutional because compulsory display infringed the state’s duty of ideological and religious neutrality and the negative freedom of religion.","ref":"Art. 4, Art. 3(3) of the German Basic Law; Federal Constitutional Court decision of 16.05.1995","points":2},
 {"type":"CASE FILE","country":"GERMANY","title":"Legislation undermining human dignity","text":"The German Bundestag adopts legislation which, in the stated interests of combating cybercrime, abolishes the confidentiality of correspondence in its entirety and interferes with the inviolability of human dignity protected by Article 1 of the Basic Law.","q":"What is the likely outcome before the Federal Constitutional Court?","opts":["The legislation will be upheld because human dignity may be restricted by statute to combat particularly serious crime.","The legislation will be held unconstitutional because human dignity is inviolable and protected by the eternity clause in Article 79(3).","The legislation will be invalid only insofar as it concerns correspondence; all other provisions will remain in force."],"a":1,"why":"The correct answer is: The legislation will be held unconstitutional because human dignity is inviolable and protected by the eternity clause in Article 79(3).","ref":"Art. 1, Art. 79(3) of the German Basic Law","points":2},
 {"type":"LEGAL AUDIT","country":"RUSSIAN FEDERATION","title":"Convening a Constitutional Assembly by a simple majority","text":"A group of deputies proposes revising Chapter 2 of the Russian Constitution. The proposal receives 52% of the votes in the State Duma and 55% in the Federation Council, after which the immediate convening of a Constitutional Assembly is announced.","q":"Identify the legal error.","opts":["Chapter 2 of the Constitution may never be revised under any circumstances.","Article 135 requires support from at least three-fifths of the total number of members of the Federation Council and State Duma deputies; a simple majority is insufficient.","Only the Constitutional Court may decide whether to convene a Constitutional Assembly."],"a":1,"why":"The correct answer is: Article 135 requires support from at least three-fifths of the total number of members of the Federation Council and State Duma deputies; a simple majority is insufficient.","ref":"Art. 135(2) of the Russian Constitution","points":2},
 {"type":"LEGAL AUDIT","country":"GERMANY","title":"Amending the German Basic Law without Bundesrat approval","text":"The Bundestag adopts an amendment to Article 3 of the Basic Law concerning equality and protection against discrimination by a two-thirds majority. It sends the amendment for promulgation without a vote in the Bundesrat, reasoning that the Länder need to consent only when the federal structure is altered.","q":"Identify the legal error.","opts":["Under Article 79(2), an amendment to the Basic Law requires a two-thirds majority of the members of the Bundestag and two-thirds of the votes of the Bundesrat.","Article 3 is protected by the eternity clause and can never be amended in any respect.","Every amendment to the Basic Law must be approved by a nationwide referendum."],"a":0,"why":"The correct answer is: Under Article 79(2), an amendment to the Basic Law requires a two-thirds majority of the members of the Bundestag and two-thirds of the votes of the Bundesrat.","ref":"Art. 79(2) of the German Basic Law","points":2},
 {"type":"CASE FILE","country":"RUSSIAN FEDERATION","title":"An impermissible amendment to the constitutional foundations","text":"A group of State Duma deputies introduces a constitutional amendment that would alter Articles 3 (the people as the source of power) and 10 (separation of powers). They use the ordinary amendment procedure under Article 136 rather than the constitutional revision procedure under Article 135. The proposal receives two-thirds of the votes in the State Duma and three-quarters in the Federation Council. Before it enters into force, the President refers the matter to the Constitutional Court.","q":"May the Constitutional Court review the proposed amendment before it enters into force and prevent its adoption?","opts":["No. The Constitutional Court may review only legislation that has already entered into force.","Yes. The Court may review the proposed amendment for compliance with Chapter 1 and prevent it from taking effect, since Chapter 1 may be revised only through the procedure prescribed by Article 135.","No. Revising Chapter 1 falls within the exclusive competence of the President."],"a":1,"why":"The correct answer is: Yes. The Court may review the proposed amendment for compliance with Chapter 1 and prevent it from taking effect, since Chapter 1 may be revised only through the procedure prescribed by Article 135.","ref":"Art. 135, 136 of the Russian Constitution; Federal Constitutional Law 'On the Constitutional Court of the Russian Federation'","points":2},
 {"type":"CROSS COUNTRY","country":"RUSSIAN FEDERATION","title":"Prohibiting a political party on anti-constitutional grounds","text":"A court is asked to prohibit a political party because its programme seeks to undermine the foundations of the democratic constitutional order, even though the party has not yet resorted to violence.","q":"Which legal systems provide for the prohibition of a political party on constitutional grounds, and which generally do not permit dissolution solely because of its platform?","opts":["Germany and Russia provide legal mechanisms for prohibiting certain anti-constitutional parties or organisations; the First Amendment in the United States affords substantially broader protection against banning a party solely for its political platform.","Only Germany permits such a prohibition; Russia and the United States do not.","All three countries permit a party to be prohibited solely because of its ideology."],"a":0,"why":"The correct answer is: Germany and Russia provide legal mechanisms for prohibiting certain anti-constitutional parties or organisations; the First Amendment in the United States affords substantially broader protection against banning a party solely for its political platform.","ref":"Art. 21(2) of the German Basic Law and Art. 13(5) of the Russian Constitution + Russian Federal Law; First Amendment to the US Constitution","points":2},
-{"type":"COLLOQUIUM","country":"CONSTITUTIONAL LAW","title":"Identify the legal concept","text":"A nationwide vote by citizens on draft laws, existing legislation or other matters of national importance; together with free elections, it is a supreme form of the direct exercise of popular power.","q":"Which constitutional-law concept is described in the definition above?","opts":["Positive rights","Gerrymandering","Referendum"],"a":2,"why":"The correct term is “Referendum”.","ref":"Referendum","points":2},
-{"type":"COLLOQUIUM","country":"CONSTITUTIONAL LAW","title":"Identify the legal concept","text":"The individual constitutional right, protected by Article 16a of the German Basic Law, to seek protection from political persecution.","q":"Which constitutional-law concept is described in the definition above?","opts":["Constitutional Assembly","Right to asylum","Positive rights"],"a":1,"why":"The correct term is “Right to asylum”.","ref":"Right to asylum","points":2},
 {"type":"LEGAL AUDIT","country":"RUSSIAN FEDERATION","title":"A mandatory referendum on Chapter 3","text":"A proposed amendment to Chapter 3 of the Russian Constitution (Federal Structure) is approved by two-thirds of State Duma deputies, three-quarters of senators and two-thirds of regional legislative bodies. The President signs the law and submits it to a mandatory nationwide referendum, without which it cannot enter into force.","q":"Identify the legal error.","opts":["A four-fifths majority in the State Duma is required.","There is no error: amendments to Chapter 3 enter into force only after a nationwide referendum.","Amendments to Chapters 3–8 do not require a mandatory nationwide referendum; the procedure is governed by Article 136 and the Constitutional Court’s interpretation."],"a":2,"why":"The correct answer is: Amendments to Chapters 3–8 do not require a mandatory nationwide referendum; the procedure is governed by Article 136 and the Constitutional Court’s interpretation.","ref":"Art. 136 of the Russian Constitution; Ruling of the Constitutional Court of Russia No. 12-P of 31.10.1995","points":2},
 {"type":"COURT","country":"UNITED STATES","title":"Congressional district boundaries (2023)","text":"Following the 2020 census, Alabama adopted a congressional map. Although Black residents made up 27% of the state’s population, the map contained only one district in which Black voters formed a majority; communities in the Black Belt were divided. A federal court ordered the state to draw a second opportunity district.","q":"What did the Supreme Court decide in Allen v. Milligan (2023)?","opts":["It affirmed the lower court’s decision under Section 2 of the Voting Rights Act, requiring Alabama to provide a second district in which Black voters had a realistic opportunity to elect their preferred candidate.","It reversed the lower court, holding that congressional districting is exclusively a matter for state legislatures and beyond federal judicial review.","It held that any consideration of race in districting is prohibited by the Fourteenth Amendment."],"a":0,"why":"The correct answer is: It affirmed the lower court’s decision under Section 2 of the Voting Rights Act, requiring Alabama to provide a second district in which Black voters had a realistic opportunity to elect their preferred candidate.","ref":"Section 2 of the Voting Rights Act of 1965; Gingles test; Allen v. Milligan, 2023","points":2},
 {"type":"COURT","country":"GERMANY","title":"Freedom to practise a profession (1958)","text":"Bavaria enacts a law prohibiting the opening of new pharmacies in certain districts in order to protect existing pharmacies. A young pharmacist challenges the law under Article 12 of the Basic Law, which protects occupational freedom.","q":"What was the Federal Constitutional Court’s ruling in the Apotheken decision (1958)?","opts":["It upheld the law because public health always takes precedence over competition.","It held the restriction unconstitutional and established that restrictions on occupational freedom must be proportionate, developing the doctrine of graduated interference.","It referred the case to the European Court of Human Rights."],"a":1,"why":"The correct answer is: It held the restriction unconstitutional and established that restrictions on occupational freedom must be proportionate, developing the doctrine of graduated interference.","ref":"Art. 12 of the German Basic Law; BVerfGE 7, 377; foundation of the German doctrine of 'graduated interference'","points":2},
@@ -405,21 +484,18 @@ const cards = [
 {"type":"COURT","country":"RUSSIAN FEDERATION","title":"Taking land from good-faith purchasers (2025)","text":"Citizens purchased land plots in good faith and registered their title in the Unified State Register of Real Estate. It later emerged that some or all of the plots lay within Sochi National Park or forest-fund lands, which may be owned only by the federal state. Prosecutors sought declarations that the citizens had no title; the courts refused to recognise the purchasers as good-faith acquirers.","q":"What legal position did the Constitutional Court formulate on 28 January 2025?","opts":["Registration in the real-estate register makes title absolute, so the plots must remain with private owners in all circumstances.","Private title cannot arise to land reserved exclusively for federal ownership; however, the legislature must provide safeguards for good-faith purchasers.","The plots must be confiscated without compensation in every case because environmental interests always prevail."],"a":1,"why":"The correct answer is: Private title cannot arise to land reserved exclusively for federal ownership; however, the legislature must provide safeguards for good-faith purchasers.","ref":"Ruling of the Constitutional Court of Russia No. 3-P of 28.01.2025; Art. 35, 45, 46 of the Russian Constitution","points":2},
 {"type":"COURT","country":"RUSSIAN FEDERATION","title":"A language qualification for a regional head (1998)","text":"A republic within the Russian Federation adopts a law requiring candidates for the office of its head to be fluent in the republic’s state language. A candidate who speaks only Russian is refused registration.","q":"What did the Constitutional Court of the Russian Federation decide?","opts":["It upheld the requirement because republics may establish additional qualifications for their chief executives.","It held the requirement unconstitutional, finding that a constituent entity may not introduce additional qualifications that restrict citizens’ passive electoral rights.","It permitted the requirement only in republics where the titular ethnic group constitutes more than half of the population."],"a":1,"why":"The correct answer is: It held the requirement unconstitutional, finding that a constituent entity may not introduce additional qualifications that restrict citizens’ passive electoral rights.","ref":"Art. 32, 55 of the Russian Constitution; Ruling of the Constitutional Court of Russia No. 12-P of 27.04.1998","points":2},
 {"type":"LEGAL AUDIT","country":"RUSSIAN FEDERATION","title":"A presidential candidate who previously held a foreign residence permit","text":"A 36-year-old Russian citizen who has lived in Russia for 26 years applies to register as a presidential candidate. The candidate previously held a foreign residence permit until 2024 but relinquished it last year. The Central Election Commission registers the candidate.","q":"Identify the legal error.","opts":["There is no error: the Constitution disqualifies only persons who hold a foreign residence permit at the time of the election.","A person who has previously held a foreign residence permit may not be elected President of the Russian Federation, subject to the constitutional wording and applicable exceptions.","The constitutional residence requirement for the President is at least 30 years."],"a":1,"why":"The correct answer is: A person who has previously held a foreign residence permit may not be elected President of the Russian Federation, subject to the constitutional wording and applicable exceptions.","ref":"Art. 81(2) of the Russian Constitution","points":2},
-{"type":"COLLOQUIUM","country":"CONSTITUTIONAL LAW","title":"Identify the legal concept","text":"The constitutional and statutory right of a citizen to stand for election to public authorities and local self-government bodies, as distinct from the right to vote.","q":"Which constitutional-law concept is described in the definition above?","opts":["Negative liberty","Passive electoral right (right to stand for election)","Positive rights"],"a":1,"why":"The correct term is “Passive electoral right (right to stand for election)”.","ref":"Passive electoral right","points":2},
 {"type":"CROSS COUNTRY","country":"RUSSIAN FEDERATION","title":"Automatic disenfranchisement of prisoners","text":"A rule provides that every person serving a custodial sentence is automatically deprived of the right to vote in national elections for the entire period of imprisonment.","q":"In which countries is such automatic disenfranchisement compatible with the relevant constitutional framework, and in which is it not?","opts":["It is generally permitted in Russia and in many US jurisdictions; in Germany, disenfranchisement is not an automatic consequence of every custodial sentence and may be imposed only in limited circumstances prescribed by law.","It is permitted only in Russia and prohibited in both the United States and Germany.","It is permitted in all three countries."],"a":0,"why":"The correct answer is: It is generally permitted in Russia and in many US jurisdictions; in Germany, disenfranchisement is not an automatic consequence of every custodial sentence and may be imposed only in limited circumstances prescribed by law.","ref":"Art. 32(3) of the Russian Constitution, Sec. 2 of the Fourteenth Amendment to the US Constitution; Art. 38 + Sec. 45 of the German Criminal Code","points":2},
 {"type":"CASE FILE","country":"RUSSIAN FEDERATION","title":"Holding a one-person demonstration","text":"A citizen intends to hold a one-person picket outside the municipal administration building. The citizen submits a notice, but the municipality rejects it because another demonstration is scheduled at that location and proposes moving the picket to the outskirts of the city.","q":"Is the municipality entitled to require prior approval of the location of a one-person picket?","opts":["Yes. All public events require prior approval of their location.","No. A one-person picket is generally exempt from the notification requirement and cannot be restricted merely because another event is scheduled nearby.","Yes, if elections are taking place on the same day."],"a":1,"why":"The correct answer is: No. A one-person picket is generally exempt from the notification requirement and cannot be restricted merely because another event is scheduled nearby.","ref":"Art. 31 of the Russian Constitution; Ruling of the Constitutional Court of Russia No. 9-P of 19.04.2013","points":2},
-{"type":"COLLOQUIUM","country":"CONSTITUTIONAL LAW","title":"Identify the legal concept","text":"The manipulation of electoral district boundaries to give an unfair advantage to a political party or to dilute the voting strength of a particular group.","q":"Which constitutional-law concept is described in the definition above?","opts":["Electoral quota / representation ratio","Gerrymandering","Election observer"],"a":1,"why":"The correct term is “Gerrymandering”.","ref":"Gerrymandering","points":2},
-{"type":"CROSS COUNTRY","country":"RUSSIAN FEDERATION","title":"Citizens’ initiative to amend the Constitution","text":"A citizens’ initiative collects two million signatures in support of a proposed constitutional amendment and demands that the proposal be submitted directly to a binding nationwide referendum, bypassing the legislature.","q":"Do the constitutional systems of Russia, the United States and Germany provide citizens with a direct popular initiative to amend the federal constitution by collecting signatures?","opts":["No. Under the federal constitutional amendment procedures in all three systems, the formal power to initiate amendments is vested in specified state institutions rather than directly in citizens by petition.","Yes. All three systems permit citizens to initiate constitutional amendments by popular petition.","Yes in Germany and the United States, but not in Russia."],"a":0,"why":"The correct answer is: No. Under the federal constitutional amendment procedures in all three systems, the formal power to initiate amendments is vested in specified state institutions rather than directly in citizens by petition.","ref":"Art. 134 of the Russian Constitution, Art. V of the US Constitution, Art. 79 of the German Basic Law","points":2},
-{"type":"EVIDENCE","country":"EVIDENCE ROOM","title":"THE MISSING WARRANT","text":"The investigation file contains a police report describing a search of a private home. The file contains no warrant and no explanation of an emergency exception. The defence asks the team to identify the evidentiary gap.","q":"What is the most important question to investigate next?","opts":["Whether the search was authorised by a valid warrant or fell within a recognised exception.","Whether the officers liked the suspect.","Whether the search took place during office hours."],"a":0,"why":"The legality of a search depends on the applicable constitutional and statutory framework, including warrant requirements and recognised exceptions. The absence of a warrant is important, but the legal analysis must check whether an exception applies.","ref":"U.S. Constitution, Fourth Amendment; compare domestic search safeguards in the other jurisdictions.","points":2}
+{"type":"CROSS COUNTRY","country":"RUSSIAN FEDERATION","title":"Citizens’ initiative to amend the Constitution","text":"A citizens’ initiative collects two million signatures in support of a proposed constitutional amendment and demands that the proposal be submitted directly to a binding nationwide referendum, bypassing the legislature.","q":"Do the constitutional systems of Russia, the United States and Germany provide citizens with a direct popular initiative to amend the federal constitution by collecting signatures?","opts":["No. Under the federal constitutional amendment procedures in all three systems, the formal power to initiate amendments is vested in specified state institutions rather than directly in citizens by petition.","Yes. All three systems permit citizens to initiate constitutional amendments by popular petition.","Yes in Germany and the United States, but not in Russia."],"a":0,"why":"The correct answer is: No. Under the federal constitutional amendment procedures in all three systems, the formal power to initiate amendments is vested in specified state institutions rather than directly in citizens by petition.","ref":"Art. 134 of the Russian Constitution, Art. V of the US Constitution, Art. 79 of the German Basic Law","points":2}
 ];
 
-const SAVE_KEY = "const_detective_save_v4";
+const SAVE_KEY = "const_detective_save_v5";
 const colors = ["#d66d66","#6ea6d9","#79b99a","#c59ae0"];
 let players = [], current = 0, turnRolled = false, gameStarted = false;
 let lastCard = null, chosen = null, answered = false;
 let owned = {};
 let maxRounds = 3;
-let pendingTurnState = null; // Новое: сохраняем состояние текущего хода
+let pendingTurnState = null; 
 
 // --- ПУЛЫ ВОПРОСОВ (БЕЗ ПОВТОРОВ) ---
 const cardPool = [];
@@ -480,20 +556,12 @@ function renderBoard(){
       <div class="tile-icon">${s[2]}</div>
       <div class="tile-name">${s[0]}</div>
       <div class="pawns" id="pawns-${i}"></div>`;
-    el.onclick = () => previewTile(i);
+    el.onclick = null; // Ячейки больше не кликабельны
     board.appendChild(el);
   });
 }
 
-function previewTile(i){
-  if(!gameStarted) return;
-  const tile = spaces[i];
-  if(!tile) return;
-  if(["case","constitution","cross","evidence","colloquium","court"].includes(tile[1])){
-    const card = pickCard(tile[1]);
-    showCard(card, null, true);
-  }
-}
+// Функция previewTile удалена
 
 function renderPlayers(){
   document.getElementById("players").innerHTML = players.map((p, i) =>
@@ -683,8 +751,7 @@ function stepMove(roll){
     p.pos = (p.pos + 1) % spaces.length;
     if(p.pos === 0){
       p.laps = (p.laps || 0) + 1;
-      p.score += 0.5;
-      log("🔁 " + p.name + " completed lap " + p.laps + " (+0.5 LP START bonus).");
+      log("🔁 " + p.name + " completed lap " + p.laps + ".");
       beep(660, 0.1);
     } else {
       beep(380, 0.04);
@@ -720,14 +787,18 @@ function landOnSpace(){
     return;
   }
 
-  if(s[1] === "start" || s[1] === "bonus"){
-    p.score += 0.5;
-    renderPlayers();
-    showEvent("START / BONUS", "You passed a milestone in the investigation. Gain 0.5 Legal Points.", 0.5);
+  if(s[1] === "bonus"){
+    showEvent("BONUS", "You landed on a BONUS space. Gain 0.5 Legal Points.", 0.5);
     return;
   }
 
-  if(["case","constitution","cross","evidence","colloquium","court"].includes(s[1])){
+  if(s[1] === "start"){
+    showEvent("START", "You are at the starting space. No bonus points are awarded here.", 0);
+    return;
+  }
+
+  // Добавлен "audit" в список типов, вызывающих карточку
+  if(["case","constitution","cross","colloquium","court","audit"].includes(s[1])){
     const card = pickCard(s[1]);
     showCard(card, idx, false);
     return;
@@ -735,8 +806,8 @@ function landOnSpace(){
 
   if(s[1] === "objection"){
     showEvent("OBJECTION!",
-      "Challenge the previous player's last legal argument. If the group agrees that you identify a genuine legal gap, gain 2 Legal Points.",
-      2);
+      "An objection has been raised. Lose 1 Legal Point.",
+      -1);
     return;
   }
 
@@ -758,10 +829,10 @@ function pickCard(type){
 
   let allowedTypes = [];
   if (type === "case") allowedTypes = ["CASE FILE"];
+  else if (type === "audit") allowedTypes = ["LEGAL AUDIT"];
   else if (type === "constitution") allowedTypes = ["CONSTITUTION", "LEGAL AUDIT"];
   else if (type === "cross") allowedTypes = ["CROSS COUNTRY"];
   else if (type === "court") allowedTypes = ["COURT"];
-  else if (type === "evidence") allowedTypes = ["EVIDENCE"];
 
   const matchingIndices = [];
   cardPool.forEach((c, i) => {
@@ -795,7 +866,7 @@ function showCard(card, tileIdx = null, preview = false){
   if (isInput) {
     optionsHtml = `
       <div class="input-wrap" style="margin: 15px 0;">
-        <input type="text" id="termInput" class="setup-input" style="width:100%; padding:12px; font-size:16px; border-radius:8px; border:1px solid var(--gold); background:var(--option-bg); color:var(--text);" placeholder="Type your answer here..." autocomplete="off">
+        <input type="text" id="termInput" class="setup-input" style="width:100%; padding:12px; font-size:16px; border-radius:8px; border:1px solid var(--gold); background:var(--option-bg); color:var(--text);" placeholder="Введите термин..." autocomplete="off">
       </div>
       <div id="termFeedback" style="display:none; margin-top:10px; font-weight:bold; font-family:Arial,sans-serif;"></div>
     `;
@@ -812,7 +883,7 @@ function showCard(card, tileIdx = null, preview = false){
     <div class="modal-top">
       <div class="kicker">${card.type} · ${card.country}${preview ? ' · PREVIEW' : ''}</div>
     </div>
-    <h2>${escapeHtml(card.title)}</h2>
+    ${(isInput || card.type === "COLLOQUIUM") ? '' : `<h2>${escapeHtml(card.title)}</h2>`}
     <div class="case-text">
       ${escapeHtml(card.text)}
     </div>
@@ -949,13 +1020,13 @@ function finishCard(){
     const correctAnswerText = lastCard.term;
     fb.innerHTML = `
       <strong>${lastCard._preview ? "PREVIEW — no points awarded" :
-        (good ? "Correct! +" + earned + " LP" : "Incorrect. No points awarded.")}</strong><br>
+        (good ? "Правильно! +" + earned + " LP" : "Неправильно. Баллы не начислены.")}</strong><br>
       <div style="margin:10px 0; font-size:15px;">
-        Your answer: <span style="color:${good ? 'var(--green)' : 'var(--red)'}">${escapeHtml(userAnswer)}</span><br>
-        Correct term: <span style="color:var(--gold); font-weight:bold;">${escapeHtml(correctAnswerText)}</span>
+        Ваш ответ: <span style="color:${good ? 'var(--green)' : 'var(--red)'}">${escapeHtml(userAnswer)}</span><br>
+        Правильный термин: <span style="color:var(--gold); font-weight:bold;">${escapeHtml(correctAnswerText)}</span>
       </div>
       ${lastCard.why}<br><br>
-      <span style="color:var(--gold);font-weight:bold;">Authority:</span> ${lastCard.ref}`;
+      <span style="color:var(--gold);font-weight:bold;">Источник:</span> ${lastCard.ref}`;
   } else if(isCross) {
     const rows = ["RU","US","DE"].map(c => {
       const ok = CROSS_STATE[c] === lastCard.answers[c];
@@ -1013,16 +1084,27 @@ function finishCard(){
 
 function showEvent(title, text, effect){
   const p = players[current];
-  if(effect) p.score = Math.max(0, p.score + effect);
+  
+  if (effect !== 0 && effect !== undefined) {
+    p.score = Math.max(0, p.score + effect);
+  }
+  
   pendingTurnState = "event";
   renderPlayers();
+  
+  const isPositive = effect >= 0;
+  const badgeColor = isPositive ? "var(--green)" : "var(--red)";
+  const badgeText = isPositive ? `+${effect} Legal Points` : `${effect} Legal Points`;
+  
   showModal(`
     <div class="modal-top">
       <div class="kicker">GAME EVENT</div>
     </div>
     <h2>${escapeHtml(title)}</h2>
     <p class="case-text">${escapeHtml(text)}</p>
-    <div class="feedback show">${effect >= 0 ? "+" : ""}${effect} Legal Points</div>
+    <div class="feedback show" style="color: ${badgeColor}; border-color: ${badgeColor}; font-weight: bold;">
+      ${badgeText}
+    </div>
     <div class="modal-actions">
       <span class="small">Current score: ${p.score} LP</span>
       <button class="btn" onclick="nextTurn()">END TURN</button>
@@ -1138,7 +1220,7 @@ document.getElementById("rulesBtn").onclick = () => showModal(`
       <li><b>Argue:</b> for an extra classroom challenge, explain why the other options are weaker and compare the three jurisdictions.</li>
       <li><b>Win:</b> after an agreed number of rounds or a 30–45 minute session, the player with the most Legal Points wins.</li>
     </ol>
-    <p><b>Scoring:</b> each correct answer: 2 points; bonus space: 0.5 points. A wrong answer earns no points.</p>
+    <p><b>Scoring:</b> each correct answer: 2 points; BONUS spaces: +0.5 points; OBJECTION spaces: −1 point. START and ordinary spaces award no bonus. A wrong answer earns no points.</p>
     <p><b>Important:</b> This is an educational game, not legal advice. Some constitutional questions are fact-sensitive and may have more than one defensible argument. The answer key gives the strongest answer for the facts presented.</p>
   </div>
   <div class="modal-actions">
@@ -1150,15 +1232,11 @@ resetPools();
 if(loadGame()){
   renderBoard();
   renderPlayers();
-  // Восстанавливаем сообщение о состоянии хода после перезагрузки
   if (turnRolled) {
     if (pendingTurnState === "card" || pendingTurnState === "event" || pendingTurnState === "answered") {
       document.getElementById("rollMessage").textContent =
         "Turn in progress — if the question window is missing, click ROLL DICE is disabled. " +
         "Use NEW GAME to restart, or advance by re-answering.";
-      // Пытаемся восстановить модальное окно, если оно было открыто
-      // (не сохраняем сам контент карточки, поэтому просто предлагаем продолжить)
-      // Чтобы не застрять, разрешаем завершить ход вручную:
       showModal(`
         <div class="modal-top"><div class="kicker">RESUMED GAME</div></div>
         <h2>Turn was in progress</h2>
@@ -1194,7 +1272,6 @@ if(loadGame()){
   renderPlayers();
 }
 
-// Завершить прерванный ход без начисления очков
 function abandonTurn(){
   closeModal();
   nextTurn();
