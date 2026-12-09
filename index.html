@@ -56,7 +56,8 @@
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:transparent;
+  /* Фолбэк-цвет: если видео/фильтр не работают — фон всё равно тёмный/розовый */
+  background:var(--bg);
   color:var(--text);
   font-family:Georgia,'Times New Roman',serif;
   min-height:100vh;
@@ -208,6 +209,31 @@ h1{font-size:clamp(27px,4vw,46px);margin:0 0 8px;line-height:1.05}
  .tile{padding:4px 2px}.tile .tile-name{font-size:7px}.tile .num{font-size:8px}.tile .tile-icon{font-size:13px}
  .center{padding:7px}.center p{font-size:9px}.flags{font-size:17px;letter-spacing:3px}
  .side{grid-template-columns:1fr}.modal{padding:17px}.country-grid{grid-template-columns:1fr}
+}
+
+/* === ФИКС ПРОЗРАЧНОСТИ ДЛЯ МОБИЛЬНЫХ === */
+/* Если браузер не поддерживает backdrop-filter — используем плотные фоны */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .board-wrap, .side-card { background: var(--bg); }
+  .modal { background: var(--bg); }
+  .tile { background: var(--panel2); }
+  .center { background: var(--bg); }
+  .option { background: var(--panel2); }
+  .country-option { background: var(--panel2); }
+}
+/* Дополнительно для мобильных: убираем размытие, если оно даёт белый артефакт */
+@media (max-width: 900px) {
+  .board-wrap, .side-card, .modal, .tile, .center, .option, .country-option {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .board-wrap, .side-card { background: var(--bg); }
+  .modal { background: var(--bg); }
+  .tile { background: var(--panel2); }
+  .center { background: var(--bg); }
+  .option { background: var(--panel2); }
+  .country-option { background: var(--panel2); }
+  .log { background: rgba(0,0,0,0.35); }
 }
 </style>
 </head>
@@ -419,7 +445,7 @@ let players = [], current = 0, turnRolled = false, gameStarted = false;
 let lastCard = null, chosen = null, answered = false;
 let owned = {};
 let maxRounds = 3;
-let pendingTurnState = null; // Новое: сохраняем состояние текущего хода
+let pendingTurnState = null;
 
 // --- ПУЛЫ ВОПРОСОВ (БЕЗ ПОВТОРОВ) ---
 const cardPool = [];
@@ -1150,20 +1176,15 @@ resetPools();
 if(loadGame()){
   renderBoard();
   renderPlayers();
-  // Восстанавливаем сообщение о состоянии хода после перезагрузки
   if (turnRolled) {
     if (pendingTurnState === "card" || pendingTurnState === "event" || pendingTurnState === "answered") {
       document.getElementById("rollMessage").textContent =
-        "Turn in progress — if the question window is missing, click ROLL DICE is disabled. " +
-        "Use NEW GAME to restart, or advance by re-answering.";
-      // Пытаемся восстановить модальное окно, если оно было открыто
-      // (не сохраняем сам контент карточки, поэтому просто предлагаем продолжить)
-      // Чтобы не застрять, разрешаем завершить ход вручную:
+        "Turn in progress — the question window was lost on reload.";
       showModal(`
         <div class="modal-top"><div class="kicker">RESUMED GAME</div></div>
         <h2>Turn was in progress</h2>
         <p class="case-text">The page was reloaded while ${escapeHtml(players[current].name)} was mid-turn.
-        The question window was lost. You can either finish this turn now (no points awarded) or restart the game.</p>
+        The question window was lost. Finish this turn now (no points awarded) or restart the game.</p>
         <div class="modal-actions">
           <button class="btn secondary" onclick="abandonTurn()">FINISH TURN (NO POINTS)</button>
           <button class="btn" onclick="setupGame()">NEW GAME</button>
