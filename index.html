@@ -419,6 +419,7 @@ let players = [], current = 0, turnRolled = false, gameStarted = false;
 let lastCard = null, chosen = null, answered = false;
 let owned = {};
 let maxRounds = 3;
+let pendingTurnState = null; // Новое: сохраняем состояние текущего хода
 
 // --- ПУЛЫ ВОПРОСОВ (БЕЗ ПОВТОРОВ) ---
 const cardPool = [];
@@ -584,7 +585,6 @@ function setupGame(){
   showModal(`
     <div class="modal-top">
       <div class="kicker">START A NEW INVESTIGATION</div>
-      <button class="close" onclick="closeModal()">×</button>
     </div>
     <h2>Build your investigation team</h2>
     <p class="case-text">Choose between 2 and 4 players. Take turns on the same device.</p>
@@ -614,6 +614,7 @@ function startGame(){
   lastCard = null;
   chosen = null;
   answered = false;
+  pendingTurnState = null;
   maxRounds = Math.max(1, parseInt(document.getElementById("roundsInput").value) || 3);
   
   resetPools();
@@ -639,6 +640,8 @@ function resetDice(){
 function rollDice(){
   if(!gameStarted || turnRolled) return;
   turnRolled = true;
+  pendingTurnState = "rolling";
+  saveGame();
 
   const roll = Math.floor(Math.random() * 6) + 1;
   const faces = ["","⚀","⚁","⚂","⚃","⚄","⚅"];
@@ -672,6 +675,8 @@ function stepMove(roll){
   const p = players[current];
   const rollBtn = document.getElementById("rollBtn");
   rollBtn.textContent = "MOVING...";
+  pendingTurnState = "moving";
+  saveGame();
 
   let steps = 0;
   const stepInterval = setInterval(() => {
@@ -780,6 +785,8 @@ function showCard(card, tileIdx = null, preview = false){
   answered = false;
   card._tileIdx = tileIdx;
   card._preview = !!preview;
+  pendingTurnState = "card";
+  saveGame();
 
   const isCross = !!card.crossCountry;
   const isInput = !!card.term;
@@ -804,7 +811,6 @@ function showCard(card, tileIdx = null, preview = false){
   showModal(`
     <div class="modal-top">
       <div class="kicker">${card.type} · ${card.country}${preview ? ' · PREVIEW' : ''}</div>
-      <button class="close" onclick="closeModal()">×</button>
     </div>
     <h2>${escapeHtml(card.title)}</h2>
     <div class="case-text">
@@ -825,7 +831,6 @@ function showCard(card, tileIdx = null, preview = false){
         : 'LEGAL TASK · Select the strongest answer, then explain your reasoning. Correct = up to ' + card.points + ' Legal Points.')}
     </div>
     <div class="modal-actions">
-      <button class="btn secondary" onclick="closeModal()">CLOSE</button>
       <button class="btn" id="finishCard" disabled onclick="finishCard()">CONFIRM &amp; CONTINUE</button>
     </div>`);
 
@@ -992,13 +997,15 @@ function finishCard(){
 
   const btn = document.getElementById("finishCard");
   if(lastCard._preview){
-    btn.textContent = "CLOSE";
+    btn.textContent = "CLOSE PREVIEW";
     btn.onclick = closeModal;
   } else {
     btn.textContent = "END TURN";
     btn.onclick = nextTurn;
   }
   btn.disabled = false;
+  pendingTurnState = "answered";
+  saveGame();
 
   renderPlayers();
   saveGame();
@@ -1007,11 +1014,11 @@ function finishCard(){
 function showEvent(title, text, effect){
   const p = players[current];
   if(effect) p.score = Math.max(0, p.score + effect);
+  pendingTurnState = "event";
   renderPlayers();
   showModal(`
     <div class="modal-top">
       <div class="kicker">GAME EVENT</div>
-      <button class="close" onclick="closeModal()">×</button>
     </div>
     <h2>${escapeHtml(title)}</h2>
     <p class="case-text">${escapeHtml(text)}</p>
@@ -1030,6 +1037,7 @@ function nextTurn(){
   chosen = null;
   answered = false;
   lastCard = null;
+  pendingTurnState = null;
   resetDice();
   document.getElementById("rollMessage").textContent = "Next investigator: " + players[current].name;
   log("➡️ Turn passed to " + players[current].name);
@@ -1063,11 +1071,11 @@ function endGame(){
         <span class="score">${p.score} LP</span>
       </div>`).join("")}
     <div class="modal-actions">
-      <button class="btn secondary" onclick="closeModal()">CLOSE</button>
       <button class="btn" onclick="setupGame()">PLAY AGAIN</button>
     </div>`);
 
   gameStarted = false;
+  pendingTurnState = null;
   localStorage.removeItem(SAVE_KEY);
 }
 
@@ -1094,7 +1102,7 @@ function beep(freq=440, dur=0.1){
 function saveGame(){
   try{
     localStorage.setItem(SAVE_KEY, JSON.stringify({
-      players, current, maxRounds, owned, gameStarted, turnRolled
+      players, current, maxRounds, owned, gameStarted, turnRolled, pendingTurnState
     }));
   }catch(e){}
 }
@@ -1110,7 +1118,8 @@ function loadGame(){
     maxRounds = data.maxRounds || 3;
     owned = data.owned || {};
     gameStarted = !!data.gameStarted;
-    turnRolled = false;
+    turnRolled = !!data.turnRolled;
+    pendingTurnState = data.pendingTurnState || null;
     return gameStarted;
   }catch(e){ return false; }
 }
@@ -1118,7 +1127,6 @@ function loadGame(){
 document.getElementById("rulesBtn").onclick = () => showModal(`
   <div class="modal-top">
     <div class="kicker">PLAYER GUIDE</div>
-    <button class="close" onclick="closeModal()">×</button>
   </div>
   <h2>How to play</h2>
   <div class="case-text">
@@ -1142,10 +1150,54 @@ resetPools();
 if(loadGame()){
   renderBoard();
   renderPlayers();
+  // Восстанавливаем сообщение о состоянии хода после перезагрузки
+  if (turnRolled) {
+    if (pendingTurnState === "card" || pendingTurnState === "event" || pendingTurnState === "answered") {
+      document.getElementById("rollMessage").textContent =
+        "Turn in progress — if the question window is missing, click ROLL DICE is disabled. " +
+        "Use NEW GAME to restart, or advance by re-answering.";
+      // Пытаемся восстановить модальное окно, если оно было открыто
+      // (не сохраняем сам контент карточки, поэтому просто предлагаем продолжить)
+      // Чтобы не застрять, разрешаем завершить ход вручную:
+      showModal(`
+        <div class="modal-top"><div class="kicker">RESUMED GAME</div></div>
+        <h2>Turn was in progress</h2>
+        <p class="case-text">The page was reloaded while ${escapeHtml(players[current].name)} was mid-turn.
+        The question window was lost. You can either finish this turn now (no points awarded) or restart the game.</p>
+        <div class="modal-actions">
+          <button class="btn secondary" onclick="abandonTurn()">FINISH TURN (NO POINTS)</button>
+          <button class="btn" onclick="setupGame()">NEW GAME</button>
+        </div>`);
+    } else if (pendingTurnState === "moving" || pendingTurnState === "rolling") {
+      document.getElementById("rollMessage").textContent =
+        "Turn was interrupted while moving. Finish the turn to continue.";
+      showModal(`
+        <div class="modal-top"><div class="kicker">RESUMED GAME</div></div>
+        <h2>Turn was interrupted</h2>
+        <p class="case-text">The page was reloaded while ${escapeHtml(players[current].name)} was moving.
+        Finish this turn to continue with the next player.</p>
+        <div class="modal-actions">
+          <button class="btn secondary" onclick="abandonTurn()">FINISH TURN</button>
+          <button class="btn" onclick="setupGame()">NEW GAME</button>
+        </div>`);
+    } else {
+      document.getElementById("rollMessage").textContent =
+        "Turn in progress. You may finish the turn or restart.";
+    }
+  } else {
+    document.getElementById("rollMessage").textContent =
+      "Next investigator: " + players[current].name;
+  }
   log("🔄 Game restored from autosave.");
 } else {
   renderBoard();
   renderPlayers();
+}
+
+// Завершить прерванный ход без начисления очков
+function abandonTurn(){
+  closeModal();
+  nextTurn();
 }
 </script>
 </body>
